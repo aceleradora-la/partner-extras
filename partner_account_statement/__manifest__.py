@@ -3,7 +3,7 @@
     "name": "Cuenta corriente con entregas",
     "summary": "Cuenta corriente del cliente con comprobantes abiertos, entregado "
     "pendiente de facturar y totales por moneda",
-    "version": "19.0.1.0.0",
+    "version": "18.0.1.0.0",
     "category": "Accounting/Accounting",
     "license": "LGPL-3",
     "author": "aceleradora.la",

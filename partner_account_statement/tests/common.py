@@ -9,7 +9,7 @@ class PartnerAccountStatementCommon(AccountTestInvoicingCommon):
     @classmethod
     def get_default_groups(cls):
         # El usuario de prueba de contabilidad no puede crear órdenes de venta.
-        return super().get_default_groups() | cls.quick_ref("sales_team.group_sale_manager")
+        return super().get_default_groups() | cls.env.ref("sales_team.group_sale_manager")
 
     @classmethod
     def setUpClass(cls):
@@ -57,7 +57,7 @@ class PartnerAccountStatementCommon(AccountTestInvoicingCommon):
                         "product_id": cls.service.id,
                         "product_uom_qty": qty,
                         "price_unit": 100.0,
-                        "tax_ids": [Command.set(cls.tax.ids)],
+                        "tax_id": [Command.set(cls.tax.ids)],
                     }
                 )
             ],

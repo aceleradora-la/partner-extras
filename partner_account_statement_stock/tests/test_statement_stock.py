@@ -30,7 +30,7 @@ class TestStatementStock(PartnerAccountStatementCommon):
                             "product_id": cls.goods.id,
                             "product_uom_qty": 10.0,
                             "price_unit": 100.0,
-                            "tax_ids": [Command.set(cls.tax.ids)],
+                            "tax_id": [Command.set(cls.tax.ids)],
                         }
                     )
                 ],
