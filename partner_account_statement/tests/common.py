@@ -7,8 +7,14 @@ from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
 class PartnerAccountStatementCommon(AccountTestInvoicingCommon):
     @classmethod
+    def get_default_groups(cls):
+        # El usuario de prueba de contabilidad no puede crear órdenes de venta.
+        return super().get_default_groups() | cls.quick_ref("sales_team.group_sale_manager")
+
+    @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.company_data_2 = cls.setup_other_company()
         cls.company = cls.company_data["company"]
         cls.today = fields.Date.context_today(cls.env.user)
         cls.foreign_currency = cls.setup_other_currency("EUR")
