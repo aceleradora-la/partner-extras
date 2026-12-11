@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- PDF para el cliente. Lee la misma fuente de datos que la pantalla
+         (res.partner.get_account_statement_data) y no muestra datos internos
+         como los días sin facturar. -->
+    <template id="report_partner_account_statement_document">
+        <t t-call="web.external_layout">
+            <t t-set="doc" t-value="doc.with_context(lang=doc.lang or doc.env.lang)"/>
+            <t t-set="data" t-value="doc.get_account_statement_data()"/>
+            <div class="page">
+                <div class="row mb-3">
+                    <div class="col-7">
+                        <h3 class="mb-1">Estado de cuenta</h3>
+                        <div>Al <span t-out="data['date_fmt']"/></div>
+                    </div>
+                    <div class="col-5 text-end">
+                        <strong t-out="data['partner_name']"/>
+                        <div t-if="doc.commercial_partner_id.vat" t-out="doc.commercial_partner_id.vat"/>
+                    </div>
+                </div>
+
+                <p t-if="not data['blocks']">No hay saldos ni entregas pendientes a la fecha.</p>
+
+                <t t-foreach="data['blocks']" t-as="block">
+                    <div style="page-break-inside: avoid;" class="mt-4">
+                        <h5 class="mb-2">Moneda: <span t-out="block['currency_name']"/></h5>
+
+                        <t t-if="block['open_items']">
+                            <strong>Comprobantes pendientes</strong>
+                            <table class="table table-sm mt-1" name="open_items">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Comprobante</th>
+                                        <th>Vencimiento</th>
+                                        <th class="text-end">Saldo</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="block['open_items']" t-as="item">
+                                        <td><span t-out="item['date_fmt']"/></td>
+                                        <td>
+                                            <span t-out="item['name']"/>
+                                            <span t-if="item['state'] == 'credit'"> (a favor)</span>
+                                        </td>
+                                        <td><span t-out="item['due_date_fmt']"/></td>
+                                        <td class="text-end"><span t-out="item['amount_fmt']"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><strong>Saldo facturado</strong></td>
+                                        <td class="text-end"><strong t-out="block['totals_fmt']['invoiced']"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <t t-if="block['deliveries']">
+                            <strong>Entregas pendientes de facturación</strong>
+                            <table class="table table-sm mt-1" name="deliveries">
+                                <thead>
+                                    <tr>
+                                        <th>Entrega</th>
+                                        <th>Detalle</th>
+                                        <th t-if="data['has_estimated_due']">Venc. estimado *</th>
+                                        <th class="text-end">Importe con impuestos</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="block['deliveries']" t-as="delivery">
+                                        <td><span t-out="delivery['date_fmt']"/></td>
+                                        <td>
+                                            <span t-out="delivery['picking_name'] or delivery['order_name']"/>
+                                            · <span t-out="delivery['product']"/>
+                                        </td>
+                                        <td t-if="data['has_estimated_due']"><span t-out="delivery['due_date_fmt']"/></td>
+                                        <td class="text-end"><span t-out="delivery['amount_fmt']"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td t-att-colspan="3 if data['has_estimated_due'] else 2"><strong>Pendiente de facturar</strong></td>
+                                        <td class="text-end"><strong t-out="block['totals_fmt']['to_invoice']"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <table class="table table-sm table-bordered mt-2" name="summary">
+                            <thead>
+                                <tr>
+                                    <th class="text-end">Vencido</th>
+                                    <th class="text-end">A vencer</th>
+                                    <th class="text-end">A facturar</th>
+                                    <th class="text-end">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-end"><span t-out="block['totals_fmt']['overdue']"/></td>
+                                    <td class="text-end"><span t-out="block['totals_fmt']['not_due']"/></td>
+                                    <td class="text-end"><span t-out="block['totals_fmt']['to_invoice']"/></td>
+                                    <td class="text-end"><strong t-out="block['totals_fmt']['total']"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+
+                <p t-if="data['has_estimated_due']" class="small text-muted mt-3">
+                    * Vencimiento estimado según la condición de pago acordada. La fecha definitiva surge de la factura.
+                </p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_partner_account_statement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="partner_account_statement.report_partner_account_statement_document" t-lang="doc.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_partner_account_statement" model="ir.actions.report">
+        <field name="name">Cuenta corriente con entregas</field>
+        <field name="model">res.partner</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">partner_account_statement.report_partner_account_statement</field>
+        <field name="report_file">partner_account_statement.report_partner_account_statement</field>
+        <field name="print_report_name">'Cuenta corriente - %s' % (object.commercial_partner_id.name or '')</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('account.group_account_invoice')), (4, ref('account.group_account_readonly'))]"/>
+    </record>
+
+</odoo>
