@@ -20,14 +20,12 @@ class SaleOrderLine(models.Model):
         for move in moves:
             returned = sum(
                 returned_move.product_uom._compute_quantity(
-                    returned_move.quantity, self.product_uom_id, round=False
+                    returned_move.quantity, self.product_uom, round=False
                 )
                 for returned_move in move.returned_move_ids
                 if returned_move.state == "done"
             )
-            qty = move.product_uom._compute_quantity(
-                move.quantity, self.product_uom_id, round=False
-            )
+            qty = move.product_uom._compute_quantity(move.quantity, self.product_uom, round=False)
             net = qty - returned
             if float_compare(net, 0.0, precision_digits=6) <= 0:
                 continue

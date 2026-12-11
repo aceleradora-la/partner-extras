@@ -33,7 +33,7 @@
 
     <menuitem id="menu_partner_account_statement"
               name="Cuenta corriente con entregas"
-              parent="account.account_reports_partners_reports_menu"
+              parent="account.menu_finance_reports"
               action="action_partner_account_statement_wizard"
               groups="account.group_account_invoice,account.group_account_readonly"
               sequence="50"/>

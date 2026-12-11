@@ -5,7 +5,7 @@ import re
 import xlsxwriter
 from werkzeug.exceptions import NotFound
 
-from odoo import http
+from odoo import _, http
 from odoo.http import content_disposition, request
 
 XLSX_MIMETYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -19,7 +19,6 @@ class PartnerAccountStatementController(http.Controller):
             raise NotFound()
         # Misma fuente de datos que la pantalla y el PDF; valida los permisos.
         data = partner.get_account_statement_data()
-        _ = request.env._
 
         buffer = io.BytesIO()
         workbook = xlsxwriter.Workbook(buffer, {"in_memory": True})

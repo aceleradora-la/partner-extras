@@ -1,5 +1,5 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
-from odoo import fields, models
+from odoo import _, fields, models
 from odoo.exceptions import AccessError
 from odoo.tools import float_compare, format_date, formatLang
 
@@ -189,7 +189,7 @@ class ResPartner(models.Model):
             user.has_group("account.group_account_invoice")
             or user.has_group("account.group_account_readonly")
         ):
-            raise AccessError(self.env._("La cuenta corriente requiere permisos de Facturación."))
+            raise AccessError(_("La cuenta corriente requiere permisos de Facturación."))
         partner = self.commercial_partner_id
         company = self.env.company
         today = fields.Date.context_today(self)
