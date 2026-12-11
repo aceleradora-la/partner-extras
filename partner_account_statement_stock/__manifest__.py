@@ -3,7 +3,7 @@
     "name": "Cuenta corriente con entregas: remitos",
     "summary": "Detalla lo entregado pendiente de facturar por remito, con la fecha "
     "real de entrega",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Accounting/Accounting",
     "license": "LGPL-3",
     "author": "aceleradora.la",

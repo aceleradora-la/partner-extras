@@ -83,7 +83,7 @@ Requiere `account`, `sale` y la librería Python `xlsxwriter` (incluida en Odoo.
 imagen oficial de Odoo).
 
 ```bash
-git clone -b 19.0 https://github.com/aceleradora-la/partner-extras.git
+git clone -b 20.0 https://github.com/aceleradora-la/partner-extras.git
 ```
 
 Agregar la carpeta al `addons_path`, actualizar la lista de aplicaciones e instalar
@@ -93,10 +93,10 @@ Agregar la carpeta al `addons_path`, actualizar la lista de aplicaciones e insta
 
 | Rama | Versión de Odoo | Estado |
 |---|---|---|
-| `17.0` | Odoo 17 Community / Enterprise | En preparación |
-| `18.0` | Odoo 18 Community / Enterprise | En preparación |
+| `17.0` | Odoo 17 Community / Enterprise | Disponible |
+| `18.0` | Odoo 18 Community / Enterprise | Disponible |
 | `19.0` | Odoo 19 Community / Enterprise | Disponible |
-| `20.0` | Odoo 20 Community / Enterprise | En preparación |
+| `20.0` | Odoo 20 Community / Enterprise | Disponible |
 
 ## Tests
 

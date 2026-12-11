@@ -2,12 +2,12 @@ name: tests
 
 on:
   push:
-    branches: ["19.0"]
+    branches: ["20.0"]
   pull_request:
-    branches: ["19.0"]
+    branches: ["20.0"]
 
 env:
-  ODOO_VERSION: "19.0"
+  ODOO_VERSION: "20.0"
   MODULES: "partner_account_statement,partner_account_statement_stock"
   TEST_TAGS: "/partner_account_statement,/partner_account_statement_stock"
 
