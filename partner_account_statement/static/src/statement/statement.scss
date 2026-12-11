@@ -1,0 +1,44 @@
+.o_partner_account_statement {
+    .o_pas_content {
+        max-width: 1100px;
+    }
+
+    .o_pas_tile {
+        height: 100%;
+        padding: 0.6rem 0.8rem;
+        border-radius: 0.375rem;
+        background-color: var(--bs-tertiary-bg, #f3f4f6);
+
+        &.o_pas_tile_danger {
+            background-color: var(--bs-danger-bg-subtle, #f8d7da);
+            color: var(--bs-danger-text-emphasis, #58151c);
+        }
+
+        &.o_pas_tile_warning {
+            background-color: var(--bs-warning-bg-subtle, #fff3cd);
+            color: var(--bs-warning-text-emphasis, #664d03);
+        }
+    }
+
+    .o_pas_tile_label {
+        font-size: 0.8rem;
+        opacity: 0.85;
+    }
+
+    .o_pas_tile_value {
+        font-size: 1.15rem;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .o_pas_row {
+        cursor: pointer;
+    }
+
+    .o_pas_product {
+        max-width: 280px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
