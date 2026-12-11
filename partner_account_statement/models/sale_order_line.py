@@ -19,7 +19,7 @@ class SaleOrderLine(models.Model):
             if move.state != "posted":
                 continue
             invoice_qty = invoice_line.product_uom_id._compute_quantity(
-                invoice_line.quantity, self.product_uom_id, round=False
+                invoice_line.quantity, self.product_uom, round=False
             )
             if move.move_type == "out_invoice":
                 qty += invoice_qty
